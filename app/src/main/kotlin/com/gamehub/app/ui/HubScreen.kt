@@ -35,7 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -51,6 +51,7 @@ import com.gamehub.app.ui.theme.CardElevated
 import com.gamehub.app.ui.theme.Cyan
 import com.gamehub.app.ui.theme.Gold
 import com.gamehub.app.ui.theme.Green
+import com.gamehub.app.ui.theme.HairlineBorder
 import com.gamehub.app.ui.theme.TextPrimary
 import com.gamehub.app.ui.theme.TextSecondary
 
@@ -76,7 +77,7 @@ fun HubScreen(
     ) {
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Заголовок и баланс
+        // Apple-style крупный заголовок и пилюля баланса
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -84,13 +85,14 @@ fun HubScreen(
         ) {
             Column {
                 Text(
-                    text = "🎮 Игровой Хаб",
+                    text = "Игровой Хаб",
                     color = TextPrimary,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 30.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.5).sp,
                 )
                 Text(
-                    text = "Общий баланс для всех игр",
+                    text = "Единый кошелёк для всех игр",
                     color = TextSecondary,
                     fontSize = 13.sp,
                 )
@@ -100,12 +102,19 @@ fun HubScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Карточка статистики + бесплатный бонус
+        // Белая iOS-карточка статистики и бонуса
         Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 4.dp,
+                    shape = RoundedCornerShape(22.dp),
+                    ambientColor = Color.Black.copy(alpha = 0.06f),
+                    spotColor = Color.Black.copy(alpha = 0.06f),
+                ),
+            shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(containerColor = CardDark),
-            border = BorderStroke(1.dp, Cyan.copy(alpha = 0.25f)),
+            border = BorderStroke(0.5.dp, HairlineBorder),
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
@@ -118,11 +127,12 @@ fun HubScreen(
                             text = "Всего заработано",
                             color = TextSecondary,
                             fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
                         )
                         Text(
                             text = "🪙 $totalEarned",
                             color = Gold,
-                            fontSize = 18.sp,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                         )
                     }
@@ -131,11 +141,12 @@ fun HubScreen(
                             text = "Сыграно раундов",
                             color = TextSecondary,
                             fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
                         )
                         Text(
                             text = "$gamesPlayed",
                             color = Cyan,
-                            fontSize = 18.sp,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                         )
                     }
@@ -153,22 +164,24 @@ fun HubScreen(
                         }
                     },
                     enabled = canClaimBonus,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(44.dp),
+                    shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Green,
-                        contentColor = BgDark,
+                        contentColor = Color.White,
                         disabledContainerColor = CardElevated,
                         disabledContentColor = TextSecondary,
                     ),
                 ) {
                     Text(
                         text = if (canClaimBonus) {
-                            "🎁 Забрать бесплатные +500 🪙"
+                            "🎁 Забрать +500 🪙 бесплатно"
                         } else {
-                            "🎁 Бонус получен (доступен завтра или при < 100 🪙)"
+                            "Бонус получен · завтра или при < 100 🪙"
                         },
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                     )
                 }
@@ -179,7 +192,7 @@ fun HubScreen(
                         text = bonusMessage!!,
                         color = Green,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.SemiBold,
                     )
                 }
             }
@@ -188,10 +201,11 @@ fun HubScreen(
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
-            text = "Игры (${HUB_GAMES.size})",
+            text = "Аркада и мини-игры (${HUB_GAMES.size})",
             color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.2).sp,
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -219,59 +233,74 @@ private fun GameCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(158.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .height(162.dp)
+            .shadow(
+                elevation = 3.dp,
+                shape = RoundedCornerShape(24.dp),
+                ambientColor = Color.Black.copy(alpha = 0.05f),
+                spotColor = Color.Black.copy(alpha = 0.05f),
+            )
+            .clip(RoundedCornerShape(24.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = CardDark),
-        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.65f)),
+        border = BorderStroke(0.5.dp, HairlineBorder),
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            accent.copy(alpha = 0.16f),
-                            CardDark,
-                        ),
-                    ),
-                )
                 .padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceBetween,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
             ) {
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
+                        .size(50.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(accent.copy(alpha = 0.18f)),
+                        .background(accent.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(text = game.emoji, fontSize = 26.sp)
                 }
 
-                Column {
-                    Text(
-                        text = game.title,
-                        color = TextPrimary,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = game.subtitle,
-                        color = TextSecondary,
-                        fontSize = 12.sp,
-                        lineHeight = 15.sp,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                if (game.badge != null) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = accent.copy(alpha = 0.14f),
+                    ) {
+                        Text(
+                            text = game.badge,
+                            color = accent,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        )
+                    }
                 }
+            }
+
+            Column {
+                Text(
+                    text = game.title,
+                    color = TextPrimary,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = game.subtitle,
+                    color = TextSecondary,
+                    fontSize = 12.sp,
+                    lineHeight = 15.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -282,20 +311,21 @@ fun BalanceBadge(balance: Long, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        color = CardElevated,
-        border = BorderStroke(1.dp, Gold.copy(alpha = 0.6f)),
+        color = CardDark,
+        border = BorderStroke(0.8.dp, HairlineBorder),
+        shadowElevation = 2.dp,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 13.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = "🪙", fontSize = 16.sp)
-            Spacer(modifier = Modifier.width(6.dp))
+            Text(text = "🪙", fontSize = 15.sp)
+            Spacer(modifier = Modifier.width(5.dp))
             Text(
                 text = balance.toString(),
-                color = Gold,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.ExtraBold,
+                color = TextPrimary,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
             )
         }
     }
@@ -316,26 +346,26 @@ fun GameTopBar(
     ) {
         Surface(
             modifier = Modifier
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(50))
                 .clickable(onClick = onBack),
-            shape = RoundedCornerShape(14.dp),
-            color = CardElevated,
-            border = BorderStroke(1.dp, TextSecondary.copy(alpha = 0.25f)),
+            shape = RoundedCornerShape(50),
+            color = CardDark,
+            border = BorderStroke(0.8.dp, HairlineBorder),
         ) {
             Text(
-                text = "← Хаб",
-                color = TextPrimary,
-                fontSize = 14.sp,
+                text = "‹ Хаб",
+                color = Cyan,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
             )
         }
 
         Text(
             text = title,
             color = TextPrimary,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

@@ -16,6 +16,8 @@ import com.gamehub.app.data.WalletManager
 import com.gamehub.app.model.GameId
 import com.gamehub.app.ui.HubScreen
 import com.gamehub.app.ui.games.ClickerGameScreen
+import com.gamehub.app.ui.games.DoodleJumpGameScreen
+import com.gamehub.app.ui.games.FlappyBirdGameScreen
 import com.gamehub.app.ui.games.HiLoGameScreen
 import com.gamehub.app.ui.games.MinesGameScreen
 import com.gamehub.app.ui.games.SnakeGameScreen
@@ -63,6 +65,14 @@ class MainActivity : ComponentActivity() {
                             onBack = { activeGame = null },
                         )
                         GameId.SNAKE -> SnakeGameScreen(
+                            wallet = wallet,
+                            onBack = { activeGame = null },
+                        )
+                        GameId.DOODLE_JUMP -> DoodleJumpGameScreen(
+                            wallet = wallet,
+                            onBack = { activeGame = null },
+                        )
+                        GameId.FLAPPY_BIRD -> FlappyBirdGameScreen(
                             wallet = wallet,
                             onBack = { activeGame = null },
                         )
